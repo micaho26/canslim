@@ -1,6 +1,7 @@
 ---
 name: canslim
 description: "Score Chinese A-share stocks with a calibrated CANSLIM model and generate Excel reports. Rates C (current quarterly earnings), A (annual earnings + ROE), S (supply/demand via volume), L (relative strength) as X/4, gated by M (market direction from CSI 300 moving averages and distribution days), with CFPS earnings-quality and institutional-ownership checks as supporting signals. Pulls live data from public endpoints (Eastmoney financials, Sina daily K-line, Tencent quotes, Eastmoney F10 institutional) with no API key. Also batch-screens a whole supply chain into a categorised spreadsheet. A股 CANSLIM 选股打分与 Excel 报表 · 七要素体检卡 · 产业链批量快筛。Triggers on: canslim, 跑一下canslim, 给这几只打分, canslim报表, 这几只票体检, 产业链快筛, score these tickers, screen this sector — plus a 6-digit A-share code or an industry name. Decision support only, never a buy or sell signal."
+license: MIT — full terms in LICENSE
 ---
 
 # canslim — A-share CANSLIM scoring + Excel reports
