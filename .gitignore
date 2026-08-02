@@ -1,0 +1,20 @@
+# Generated reports — regenerate with the scripts
+*.xlsx
+*.log
+reports/
+.cache/
+
+# Your filled-in copies of the templates. These hold real holdings and
+# strategy; they must never be committed.
+positions.md
+investment-plan.md
+!templates/positions.md
+!templates/investment-plan.md
+
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+.idea/
+.vscode/

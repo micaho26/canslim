@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Tests (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.9', '3.12', '3.13']
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Install
+        run: pip install -r requirements.txt
+
+      - name: Tests
+        # Offline by design — no data endpoint can make CI red.
+        run: python3 -m unittest discover tests -v
+
+      - name: Engine imports and reports its CLI
+        run: |
+          python3 -c "
+          import sys; sys.path.insert(0, 'scripts')
+          import canslim_cn, build_canslim_report
+          print('engine and report module import cleanly')
+          "
+
+      - name: Skill manifest is valid
+        run: |
+          python3 - <<'PY'
+          import re, pathlib
+          text = pathlib.Path('SKILL.md').read_text(encoding='utf-8')
+          assert text.startswith('---'), 'frontmatter must open SKILL.md'
+          head = text.split('---')[1]
+          name = re.search(r'^name:\s*(\S+)', head, re.M)
+          assert name and name.group(1) == 'canslim', 'name must be canslim'
+          assert re.search(r'^description:\s*\S', head, re.M), 'description is required'
+          assert len(head) < 4000, 'frontmatter is unreasonably long'
+          print(f'SKILL.md ok — name={name.group(1)}, description {len(head)} chars')
+          PY
+
+      - name: No absolute home paths shipped
+        run: |
+          if grep -rn "/Users/\|Desktop/piki" scripts/ references/ templates/ SKILL.md README.md; then
+            echo "::error::absolute paths would break on any other machine"
+            exit 1
+          fi
+          echo "no absolute paths"
