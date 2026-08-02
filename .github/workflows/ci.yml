@@ -37,18 +37,23 @@ jobs:
           print('engine and report module import cleanly')
           "
 
-      - name: Skill manifest is valid
+      - name: Skill manifest parses as the skills CLI reads it
+        # Regex-matching for "name:" and "description:" is not enough — a ": " inside
+        # the description value makes YAML read it as a nested mapping and the CLI
+        # skips the skill entirely. So parse it for real.
         run: |
+          pip install pyyaml
           python3 - <<'PY'
-          import re, pathlib
+          import pathlib, yaml
           text = pathlib.Path('SKILL.md').read_text(encoding='utf-8')
           assert text.startswith('---'), 'frontmatter must open SKILL.md'
           head = text.split('---')[1]
-          name = re.search(r'^name:\s*(\S+)', head, re.M)
-          assert name and name.group(1) == 'canslim', 'name must be canslim'
-          assert re.search(r'^description:\s*\S', head, re.M), 'description is required'
-          assert len(head) < 4000, 'frontmatter is unreasonably long'
-          print(f'SKILL.md ok — name={name.group(1)}, description {len(head)} chars')
+          meta = yaml.safe_load(head)
+          assert isinstance(meta, dict), f'frontmatter parsed as {type(meta).__name__}, not a mapping'
+          assert meta.get('name') == 'canslim', f"name must be canslim, got {meta.get('name')!r}"
+          description = meta.get('description')
+          assert isinstance(description, str) and description.strip(), 'description must be a non-empty string'
+          print(f'SKILL.md ok — name={meta["name"]}, description {len(description)} chars')
           PY
 
       - name: No absolute home paths shipped
