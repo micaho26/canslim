@@ -32,11 +32,11 @@ def fill(h): return PatternFill("solid", fgColor=h)
 # ============ Sheet1 指标说明 ============
 def build_desc(ws):
     ws.sheet_view.showGridLines = False
-    ws["A1"] = "CANSLIM 指标说明 · 费曼校准版 v2（配套 canslim_cn.py）"; ws["A1"].font = TITLE_F
+    ws["A1"] = "CANSLIM 指标说明 · 校准版 v2（配套 canslim_cn.py）"; ws["A1"].font = TITLE_F
     ws.merge_cells("A1:F1")
     ws["A2"] = "总纲：M决定开不开火 · C/A决定值不值得 · N/L/S决定时机 · I确认有没有大买家 · 买点纪律决定下不下手"
     ws["A2"].font = Font(italic=True, size=10, color="6B7280"); ws.merge_cells("A2:F2")
-    heads = ["字母 / 含义", "指标", "计算方法 / 口径", "判绿阈值", "数据源", "辅助观察点（费曼校准）"]
+    heads = ["字母 / 含义", "指标", "计算方法 / 口径", "判绿阈值", "数据源", "辅助观察点"]
     for j, h in enumerate(heads):
         c = ws.cell(4, j + 1, h); c.font = GH_F; c.fill = fill("374151"); c.alignment = WRAP; c.border = BORDER
     data = [

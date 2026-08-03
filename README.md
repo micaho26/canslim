@@ -6,7 +6,7 @@
 
 **CANSLIM scoring for Chinese A-shares, as an agent skill.** A seven-factor scorecard and Excel report from six-digit stock codes, pulling live data from public endpoints with no API key.
 
-用费曼学习法逐字母校准过的 CANSLIM，落成本地可跑的 A股引擎。给一串代码 → 七要素打分卡 + Excel 报表 + 产业链批量快筛。
+按欧奈尔《笑傲股市》逐字母校准的 CANSLIM，落成本地可跑的 A股引擎。给一串代码 → 七要素打分卡 + Excel 报表 + 产业链批量快筛。
 
 ```bash
 npx skills add micaho26/canslim
@@ -113,8 +113,7 @@ python3 scripts/fetch_reports.py --kind 年报 一季报 002946
 canslim/
 ├── SKILL.md                     the agent-facing skill definition
 ├── references/
-│   ├── framework.md             the calibrated model — read this to interpret output
-│   └── curriculum.md            the study path the calibration came from
+│   └── framework.md             the calibrated model — read this to interpret output
 ├── scripts/
 │   ├── canslim_cn.py            the engine — stdlib only, shells out to curl
 │   ├── build_canslim_report.py  Excel report generation

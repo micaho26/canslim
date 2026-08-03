@@ -7,7 +7,7 @@ A股 CANSLIM 引擎 v2 —— 纯标准库(走系统curl)，零 pip 安装。
   · K线  = 新浪 getKLineData (日线, OHLCV)                       —— N距高 / S量能·吸筹派发 / L / M派发日
   · 实时价/PE/PB/市值 = 腾讯 qt.gtimg.cn                          —— 展示 + 市值分档
   · 机构  = 东方财富 F10 ShareholderResearch                      —— I 基金数/机构比例/ETF占比/股东户数
-口径对齐 references/framework.md（费曼校准版）。
+口径对齐 references/framework.md。
 v2 变更：N 移出打分(达标改 C·A·S·L=X/4)；加 C/A 绝对值、C近4季趋势+营收、A三年序列+类型、
         S市值分档+吸筹派发、L RS线新高、M派发日、I 机构接入。
 用法: python3 canslim_cn.py 688017 300124 002472        # 控制台
